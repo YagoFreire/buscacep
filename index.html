@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consulte endereços brasileiros pelo CEP e salve seus favoritos.">
+  <title>BuscaCEP | Consulta de endereços</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container header-content">
+      <a class="brand" href="./" aria-label="BuscaCEP, início"><span class="brand-icon" aria-hidden="true">⌖</span>Busca<span>CEP</span></a>
+      <span class="api-label"><span class="dot"></span> Integrado ao ViaCEP</span>
+    </div>
+  </header>
+  <main class="container">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">CONSULTA DE ENDEREÇOS</p>
+      <h1 id="page-title">Encontre um endereço<br class="desktop-break"> em poucos segundos.</h1>
+      <p>Informe um CEP brasileiro para consultar o logradouro, bairro, cidade e estado. Salve os endereços que você mais utiliza.</p>
+    </section>
+    <div class="layout">
+      <div class="primary">
+        <section class="panel search-panel" aria-labelledby="search-title">
+          <h2 id="search-title">Buscar por CEP</h2>
+          <p class="muted">Digite os oito números do código postal.</p>
+          <form id="cep-form" novalidate>
+            <label for="cep">Código de endereçamento postal (CEP)</label>
+            <div class="form-row">
+              <input id="cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required aria-describedby="form-message">
+              <button id="search-button" class="button primary-button" type="submit">Consultar CEP <span aria-hidden="true">→</span></button>
+            </div>
+            <p id="form-message" class="message" role="status" aria-live="polite"></p>
+          </form>
+          <div class="examples"><span>Experimente:</span> <button type="button" class="example" data-cep="20040002">20040-002</button><button type="button" class="example" data-cep="01001000">01001-000</button></div>
+        </section>
+        <section class="panel result-panel" aria-labelledby="result-title">
+          <div class="section-head"><h2 id="result-title">Resultado da consulta</h2><span id="result-badge" class="tag" hidden>Endereço encontrado</span></div>
+          <div id="empty-result" class="empty-result"><span class="empty-icon" aria-hidden="true">⌖</span><strong>Nenhum endereço selecionado</strong><p>O resultado da sua pesquisa aparecerá aqui.</p></div>
+          <div id="result" hidden>
+            <dl class="address-grid">
+              <div class="full"><dt>Logradouro</dt><dd id="street"></dd></div>
+              <div><dt>Bairro</dt><dd id="district"></dd></div>
+              <div><dt>CEP</dt><dd id="result-cep"></dd></div>
+              <div><dt>Cidade</dt><dd id="city"></dd></div>
+              <div><dt>Estado (UF)</dt><dd id="state"></dd></div>
+              <div><dt>Complemento</dt><dd id="complement"></dd></div>
+              <div><dt>DDD</dt><dd id="ddd"></dd></div>
+            </dl>
+            <div class="actions"><button class="button outline" id="save-button" type="button" aria-pressed="false">☆ Salvar favorito</button><button class="button outline" id="copy-button" type="button">Copiar endereço</button></div>
+            <p class="message" id="action-message" role="status"></p>
+          </div>
+        </section>
+      </div>
+      <aside class="secondary" aria-label="Endereços armazenados">
+        <section class="panel saved-panel" aria-labelledby="favorites-title">
+          <div class="section-head"><h2 id="favorites-title">Favoritos</h2><span id="favorites-count" class="count">0</span></div>
+          <p class="muted">Seus endereços salvos neste navegador.</p>
+          <ul class="address-list" id="favorites-list"></ul>
+          <p class="list-empty" id="favorites-empty">Nenhum endereço salvo ainda.</p>
+        </section>
+        <section class="panel saved-panel" aria-labelledby="history-title">
+          <div class="section-head"><h2 id="history-title">Consultas recentes</h2><button id="clear-history" class="text-button" type="button" disabled>Limpar</button></div>
+          <p class="muted">Até 8 pesquisas recentes.</p>
+          <ul class="address-list" id="history-list"></ul>
+          <p class="list-empty" id="history-empty">Seu histórico aparecerá aqui.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="container footer"><span>BuscaCEP · Projeto acadêmico de desenvolvimento web</span><span>Dados fornecidos por <a href="https://viacep.com.br/" target="_blank" rel="noopener noreferrer">ViaCEP ↗</a></span></footer>
+</body>
+</html>
